@@ -6,7 +6,7 @@ ML.buzz = ms => { if (S.set.vib !== 0) try { navigator.vibrate?.(ms); } catch {}
 ML.mmss = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? `${h} h ${String(m).padStart(2, '0')}` : m ? `${m} min` : `${s} s`; };
 Object.assign(ML.Chaos.prototype, {
   xInit() {
-    this.eN = 0; this.eT = 0; this.wT = 40 + Math.random() * 20; this.act0 = 0; this.cT = 35 + Math.random() * 20; const w = this.w, g = this.g;
+    this.eN = 0; this.eT = 0; this.wT = 40 + Math.random() * 20; this.act0 = 0; this.vInit(); this.cT = 35 + Math.random() * 20; const w = this.w, g = this.g;
     /* un sceau d'or tourne au-dessus de chaque bibliothèque achevée */
     this.seal = new T.InstancedMesh(new T.OctahedronGeometry(.2, 0), new T.MeshStandardMaterial({ color: '#ffd45a', emissive: '#c87a10', emissiveIntensity: .8, metalness: .6, roughness: .25 }), w.cases.length); this.seal.frustumCulled = false; g.add(this.seal);
     const a = new Float32Array(w.cases.length * 3).fill(-99); this.sealG = new T.Points(new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(a, 3)), new T.PointsMaterial({ map: ML.TX.glow, color: '#ffc040', size: 1.5, transparent: true, opacity: .75, depthWrite: false, blending: T.AdditiveBlending, fog: false })); this.sealG.frustumCulled = false; g.add(this.sealG);
@@ -49,7 +49,7 @@ Object.assign(ML.Chaos.prototype, {
     this.say('Livre ailé attrapé', t, 'wing', 3600); this.hud();
   },
   xUp(dt) {
-    const L = this.eN; if (G.playing && !ML.ui.open) { if (G.speed > .5 || this.t - (this.lastG || -99) < 20) this.act0 = this.t; if (this.t - this.act0 < 45 && this.nrow < this.R) this.o.tm = (this.o.tm || 0) + dt; if (this.eT > 0 && !this.fly.length) { this.eT -= dt; const u = $('che')?.querySelector('u'); if (u) u.style.transform = `scaleX(${Math.max(0, this.eT / LAST)})`; if (this.eT <= 0) { this.eN = 0; this.eHud(); if (L >= 10) ML.ui.toast(`Élan terminé : ${L} livres d’affilée`, 'flame'); } } this.cmdUp(dt); if (this.nrow || S.ch.t >= 3) { if (this.bird) this.wingUp(dt); else if (this.nrow < this.R && (this.wT -= dt) < 0) { if (!this.wing()) this.wT = 8; } } }
+    const L = this.eN; if (G.playing && !ML.ui.open) { if (G.speed > .5 || this.t - (this.lastG || -99) < 20) this.act0 = this.t; if (this.t - this.act0 < 45 && this.nrow < this.R) this.o.tm = (this.o.tm || 0) + dt; if (this.eT > 0 && !this.fly.length && !this.on('aurora')) { this.eT -= dt; const u = $('che')?.querySelector('u'); if (u) u.style.transform = `scaleX(${Math.max(0, this.eT / LAST)})`; if (this.eT <= 0) { this.eN = 0; this.eHud(); if (L >= 10) ML.ui.toast(`Élan terminé : ${L} livres d’affilée`, 'flame'); } } this.vUp(dt); this.cmdUp(dt); if (this.nrow || S.ch.t >= 3) { if (this.bird) this.wingUp(dt); else if (this.nrow < this.R && (this.wT -= dt) < 0) { if (!this.wing()) this.wT = 8; } } }
     if ((this.trT = (this.trT ?? 3) - dt) < 0) { this.trT = 2; ML.trophies(); }
     const M = this.done / this.N; if (Math.abs(M - this.mood) > .0005) { this.mood += (M - this.mood) * Math.min(1, dt * .8); this.light(); }
     const t = this.t; this.w.cases.forEach((c, i) => { if (this.full[i]) { G.q4.setFromAxisAngle(G.v3.set(0, 1, 0), t * 1.4 + i); G.mx.compose(V(c.x + c.s * 1.02, c.y + 3.5 + Math.sin(t * 1.8 + i) * .06, c.z + c.c * 1.02), G.q4, G.v3.set(.8, 1.3, .8)); } else G.mx.makeScale(0, 0, 0); this.seal.setMatrixAt(i, G.mx); }); this.seal.instanceMatrix.needsUpdate = true;
@@ -66,7 +66,7 @@ Object.assign(ML.Chaos.prototype, {
   cHud() { const e = $('chq'); if (!e) return; const q = this.cmd; e.hidden = !q; if (!q) return; const n = this.cnt[q.s], m = `${Math.floor(q.t / 60)}:${String(Math.floor(q.t % 60)).padStart(2, '0')}`; if (e.dataset.s !== String(q.s)) { e.dataset.s = q.s; e.setAttribute('aria-label', `Commande : ${ML.TOMES[q.s].n}`); e.innerHTML = `<i style="background-image:url(${ML.tomeCard(q.s)})"></i><span><b></b><small></small></span>`; } e.querySelector('b').textContent = m; e.querySelector('small').textContent = `${n}/10`; e.classList.toggle('hot', q.t < 20); },
   cmdUp(dt) {
     const q = this.cmd; if (!q) { if ((this.nrow || S.ch.t >= 3) && this.nrow < this.R && !this.bird && (this.cT -= dt) < 0 && !this.cmdNew()) this.cT = 20; return; }
-    if (this.cnt[q.s] === 10) return this.cmdEnd(); /* un équipier l'a terminée */ q.t -= dt; for (let v = 0; v < 10; v++) { const b = this.books[q.s * 10 + v]; if (b.st === FLOOR && b !== this.nb) this.glow(b, .4 + Math.sin(this.t * 4 + v) * .25); }
+    if (this.cnt[q.s] === 10) return this.cmdEnd(); /* un équipier l'a terminée */ if (!this.on('aurora')) q.t -= dt; for (let v = 0; v < 10; v++) { const b = this.books[q.s * 10 + v]; if (b.st === FLOOR && b !== this.nb) this.glow(b, .4 + Math.sin(this.t * 4 + v) * .25); }
     const k = Math.floor(q.t); if (k !== q.k0) { q.k0 = k; this.cHud(); } if (q.t <= 0 && !this.fly.some(b => b.s === q.s)) { ML.ui.toast('La commande est partie, une autre viendra', 'quest'); this.cmdEnd(); }
   },
   /* bilan d'une salle entièrement rangée */
@@ -80,7 +80,7 @@ ML.TROPHIES = [
   ['e1', 'flame', 'Sur la lancée', 'Atteindre 25 livres d’élan', 25, () => S.ch.el || 0], ['e2', 'flame', 'Inarrêtable', 'Atteindre 90 livres d’élan', 90, () => S.ch.el || 0], ['e3', 'flame', 'Tornade', 'Atteindre 250 livres d’élan', 250, () => S.ch.el || 0],
   ['w1', 'wing', 'Chasseur d’ailes', 'Attraper un livre ailé', 1, () => st('wing')], ['w2', 'wing', 'Oiseleur', 'Attraper 15 livres ailés', 15, () => st('wing')],
   ['c1', 'quest', 'À votre service', 'Livrer 3 commandes', 3, () => st('cmd')], ['c2', 'quest', 'Libraire attitré', 'Livrer 30 commandes', 30, () => st('cmd')],
-  ['m1', 'trophy', 'Meuble parfait', 'Achever 5 bibliothèques', 5, () => st('bc')], ['s1', 'door', 'Salle en ordre', 'Terminer une salle', 1, () => st('cr')], ['s2', 'map', 'Tour des Archives', 'Terminer 6 salles', 6, () => st('cr')],
+  ['n1', 'orb', 'Ami des prodiges', 'Toucher 10 prodiges', 10, () => st('pro')], ['p1', 'paw', 'Fidèle compagnon', 'Recevoir 40 livres de votre familier', 40, () => st('pet')], ['m1', 'trophy', 'Meuble parfait', 'Achever 5 bibliothèques', 5, () => st('bc')], ['s1', 'door', 'Salle en ordre', 'Terminer une salle', 1, () => st('cr')], ['s2', 'map', 'Tour des Archives', 'Terminer 6 salles', 6, () => st('cr')],
   ['t1', 'clock', 'Vif comme l’éclair', 'Terminer une salle en moins de 40 minutes', 1, () => recs().some(t => t < 2400) ? 1 : 0], ['v1', 'star', 'Champion', 'Gagner 5 défis', 5, () => st('wins')]
 ].map(([id, i, n, d, g, f]) => { const big = g >= 60 || ['s2', 't1', 'c2'].includes(id); return { id, i, n, d, g, f, c: big ? 300 : 100, k: big ? 8 : 3 }; });
 ML.trophies = () => { const L = ML.TROPHIES.filter(t => !S.tr[t.id] && t.f() >= t.g); if (!L.length) return; let c = 0, k = 0; for (const t of L) { S.tr[t.id] = 1; c += t.c; k += t.k; } ML.gain({ coins: c, crys: k }); ML.ui.notify(L.length > 1 ? `${L.length} trophées gagnés : ${c} pièces et ${k} cristaux` : `Trophée « ${L[0].n} » : ${c} pièces et ${k} cristaux`, 'trophy'); };
