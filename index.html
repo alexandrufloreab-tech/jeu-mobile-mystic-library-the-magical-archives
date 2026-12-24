@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mystic Library – The Magical Archives</title>
+<meta name="claude:search" content="Jeu 3D de bibliothèque magique en français, jouable au doigt sur téléphone ou au clavier. On incarne un apprenti magicien chibi qui explore de grandes bibliothèques, ramasse des livres enchantés et les range par série et dans l'ordre sur la bonne étagère. Six salles en chaos aux décors différents (ovale, serre, palais sous-marin, forge de dragons, observatoire de glace, palais aux lampes) : livres au sol, rangées à compléter, 14 compétences à débloquer, seul ou en équipe. Sorts de magie, vol et ruée. Collections, niveaux, boutique, familiers, défis et salons multijoueurs. Jeu cosy de rangement, puzzle et exploration, façon académie de magie.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Cinzel:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<div id="game">
+  <canvas id="view" aria-label="Vue 3D de la bibliothèque"></canvas>
+  <div id="vig"></div>
+
+  <section id="title">
+    <div class="logo"><i></i><h1>Mystic Library</h1><p>The Magical Archives</p></div>
+    <form id="start"><label for="pname">Votre nom d’apprenti</label><input id="pname" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Milo"><button id="play" class="big" disabled>Ouverture des portes…</button><span id="last"></span><div class="two"><button id="rooms" type="button" class="btn alt" disabled>Salles</button><button id="multi" type="button" class="btn" disabled>Multijoueur</button></div></form>
+  </section>
+
+  <div id="hud" hidden>
+    <button id="me" aria-label="Personnage"><span id="face"></span><span class="who"><b id="nm"></b><span class="xp"><i id="xpb"></i></span><small id="lvl"></small></span></button>
+    <div id="cash"><span id="coins"></span><span id="crys"></span><span id="toks"></span></div>
+    <nav id="tr"></nav>
+    <div id="goal"></div>
+    <div id="clock" hidden></div>
+    <div id="combo"></div>
+    <div id="joy"><i id="nub"></i></div>
+    <button id="bcam" class="rb" aria-label="Changer de caméra"></button>
+    <div id="mana"><i></i><b></b></div>
+    <div id="train" hidden></div>
+    <div id="acts"><button id="bdash" class="rb" aria-label="Ruée"></button><button data-sp="pull" class="rb sp" aria-label="Attraction"></button><button data-sp="reveal" class="rb sp" aria-label="Révélation"></button><button data-sp="fly" class="rb sp" aria-label="Envol"></button><button data-sp="tidy" class="rb sp" aria-label="Rangement"></button><button id="bemo" class="rb" aria-label="Émotes"></button><button id="bjump" class="rb" aria-label="Sauter"></button><button id="btake" class="rb" aria-label="Collecter"></button><button id="bact" class="rb" aria-label="Interagir"></button></div>
+    <div id="wheel" hidden></div>
+    <div id="quick"></div>
+    <nav id="dock"></nav>
+    <div id="chat"></div>
+    <div id="ch" hidden></div>
+  </div>
+
+  <div id="shelfui" hidden><button id="leave" class="rb" aria-label="Quitter l’étagère"></button><div id="shead"></div><div id="tray"></div></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="banner"></div>
+  <div id="count"></div>
+  <div id="panel" hidden role="dialog" aria-modal="true"></div>
+  <div id="fade"><div><b></b><span></span></div></div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/tomes.js"></script>
+<script src="js/hall.js"></script>
+<script src="js/series.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/save.js"></script>
+<script src="js/books.js"></script>
+<script src="js/net.js"></script>
+<script src="js/main.js"></script>
+<script src="js/magic.js"></script>
+<script src="js/restore.js"></script>
+<script src="js/chaos.js"></script>
+<script src="js/ui.js"></script>
+<script>ML.boot().catch(e => { document.getElementById('play').textContent = 'La 3D n’a pas pu démarrer sur cet appareil'; console.error(e); });</script>
+</body>
+</html>
