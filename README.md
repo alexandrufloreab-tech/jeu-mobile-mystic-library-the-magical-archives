@@ -35,7 +35,7 @@ Scripts classiques chargés dans l'ordre par `index.html`, tous rattachés à `w
 | Fichier | Rôle |
 | --- | --- |
 | `js/data.js`, `js/series.js` | zones, objets, séries |
-| `js/world.js`, `js/hall.js`, `js/rooms.js` | décors |
+| `js/world.js`, `js/hall.js`, `js/rooms.js`, `js/ambiance.js` | décors, lumière et particules |
 | `js/tomes.js`, `js/books.js` | livres |
 | `js/avatar.js` | personnages et familiers |
 | `js/chaos.js`, `js/elan.js`, `js/prodiges.js`, `js/dons.js` | salles en chaos |

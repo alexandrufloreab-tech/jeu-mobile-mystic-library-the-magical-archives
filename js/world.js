@@ -254,7 +254,7 @@ class World {
     const f = 1 + Math.sin(t * 9) * .05 + Math.sin(t * 13.7) * .04; this.halos.forEach(([m, o]) => { m.opacity = o * f; }); if (this.pts) this.pts.forEach((q, i) => { q.userData.i ??= q.intensity; q.intensity = q.userData.i * (1 + Math.sin(t * 7 + i * 2) * .04); });
     if (this.dir.castShadow && p) { this.dir.target.position.copy(p); this.dir.position.set(p.x + 5, p.y + 16, p.z + 5); }
   }
-  dispose() { this.g.traverse(o => { o.geometry && !Object.values(UNIT).includes(o.geometry) && o.geometry.dispose(); if (o.material) { for (const m of [].concat(o.material)) { if (m.map && ![TX.glow, TX.shaft, TX.shadow, TX.spine, TX.pool].includes(m.map)) m.map.dispose(); m.dispose(); } } if (o.isInstancedMesh) o.dispose(); if (o.shadow?.map) o.shadow.map.dispose(); }); this.g.parent?.remove(this.g); }
+  dispose() { this.g.traverse(o => { o.geometry && !Object.values(UNIT).includes(o.geometry) && o.geometry.dispose(); if (o.material) { for (const m of [].concat(o.material)) { if (m.map && !m.map.userData.keep && ![TX.glow, TX.shaft, TX.shadow, TX.spine, TX.pool].includes(m.map)) m.map.dispose(); m.dispose(); } } if (o.isInstancedMesh) o.dispose(); if (o.shadow?.map) o.shadow.map.dispose(); }); this.g.parent?.remove(this.g); }
 }
 ML.World = World;
 }
