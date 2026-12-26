@@ -18,7 +18,7 @@ Object.assign(ML.Chaos.prototype, {
   vUp(dt) {
     /* bouton (ou touche E) maintenu : on ramasse et on range en marchant */
     if (G.keys.KeyE) { if (!this.kE) { this.kE = 1; this.hold = .4; } } else if (this.kE) { this.kE = 0; this.hold = 0; }
-    if (this.hold > 0 && (this.hold -= dt) <= 0) { this.hold = .13; if (this.near()) this.place(); else if (this.nb?.st === FLOOR && this.bag.length < this.cap()) this.take(this.nb, 1); }
+    if (this.hold > 0 && (this.hold -= dt) <= 0) { this.hold = .13; if (this.near()) this.place(); else if (this.nb?.st === FLOOR && this.bag.length < this.cap()) this.take(this.nb, 2); }
     this.petUp(dt); if (this.buff > 0) this.buffUp(dt); if (this.pr) this.proUp(dt); else if (!(this.buff > 0) && (this.nrow || S.ch.t >= 3) && this.nrow < this.R && (this.pT -= dt) < 0 && !this.proNew()) this.pT = 6;
   },
   /* familier : il part chercher un livre de la série choisie et vous l'envoie */
