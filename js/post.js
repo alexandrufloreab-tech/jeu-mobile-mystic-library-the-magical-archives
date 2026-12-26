@@ -58,4 +58,6 @@ c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5)
     this.pass(this.mF, null, { t: A.texture, o, b: up.texture, ex: r.toneMappingExposure * 1.06, as: w / h }); r.shadowMap.autoUpdate = sh;
   }
 };
+/* relief du décor : joints des pierres, lames du parquet et veines du bois accrochent la lumière */
+ML.relief = (w, q) => { if (q < 1 || !w.m) return; for (const [k, v] of [['floor', .03], ['stone', .05], ['wood', q > 1 ? .022 : 0], ['carpet', q > 1 ? .02 : 0]]) { const m = w.m[k]; if (v && m?.map && !m.bumpMap) { m.bumpMap = m.map; m.bumpScale = v; m.needsUpdate = true; } } };
 }
