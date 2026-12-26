@@ -48,6 +48,6 @@ else if (aF > 1.5 && aF < 2.5) p = vec2(floor(mod(aS.x + .001, 60.)) * ${SW}., $
 vA = vec2(p.x, 2048. - p.y) / 2048.; vN = vec2(aS.y * ${NW}. + e.x * ${NW}., e.y);`);
     q.fragmentShader = q.fragmentShader.replace('#include <common>', `#include <common>
 uniform sampler2D atl; varying float vF, vG; varying vec2 vA, vN; varying vec3 vC, vK;`).replace('#include <map_fragment>', `vec3 bc = vC * .82; vec3 at = texture2D(atl, vA).rgb; float ny = (vN.y - .3) / .4; float nu = texture2D(atl, vec2(vN.x, 2048. - ${NY}. - clamp(ny, 0.02, .98) * ${NH}.) / 2048.).r;
-if (vF < .5) bc = vec3(.86, .77, .6); else if (vF < 2.5) bc = at; if (vF > 1.5 && vF < 2.5 && ny > 0. && ny < 1.) bc = mix(bc, vK, smoothstep(.25, .6, nu)); diffuseColor.rgb *= bc;`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1., .62, .14) * vG * .75;'); };
+if (vF < .5) { float pl = fract(vN.x / ${NW}.) * 13.; bc = vec3(.88, .79, .62) * mix(1., .78 + .22 * smoothstep(.1, .45, abs(fract(pl) - .5) * 2.), 1. - smoothstep(.25, .7, fwidth(pl))); } else if (vF < 2.5) bc = at; if (vF > 1.5 && vF < 2.5 && ny > 0. && ny < 1.) bc = mix(bc, vK, smoothstep(.25, .6, nu)); diffuseColor.rgb *= bc;`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1., .62, .14) * vG * .75;'); };
   const im = new T.InstancedMesh(g, m, n); im.frustumCulled = false; im.glow = gl; return im; };
 }
