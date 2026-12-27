@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/look.css">
 </head>
 <body>
+<div id="rot" role="dialog" aria-label="Tournez votre téléphone"><i></i><b>Tournez votre téléphone</b><p>Mystic Library se joue en mode paysage. Si l’écran ne tourne pas, désactivez le verrouillage de la rotation.</p><button id="rot-go" type="button">Passer en plein écran</button><button id="rot-no" type="button">Continuer en portrait</button></div>
 <div id="game">
   <canvas id="view" aria-label="Vue 3D de la bibliothèque"></canvas>
   <div id="vig"></div>
@@ -67,6 +68,7 @@
 <script src="js/dons.js"></script>
 <script src="js/post.js"></script>
 <script src="js/ambiance.js"></script>
+<script src="js/ecran.js"></script>
 <script>ML.boot().catch(e => { document.getElementById('play').textContent = 'La 3D n’a pas pu démarrer sur cet appareil'; console.error(e); });</script>
 </body>
 </html>
