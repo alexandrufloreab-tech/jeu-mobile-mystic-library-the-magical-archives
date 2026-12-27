@@ -3,6 +3,7 @@
 const ML = window.ML, S = ML.S;
 const BAD = /\b(connard|connasse|salope|pute|encul[ée]|merde|nique|fdp|ntm|batard|bâtard|pd|fuck|shit|bitch|nigg\w*|cunt|whore|nazi)\w*/gi, LINK = /(https?:|www\.|\S+\.(com|fr|net|org|io|gg)\b|\d[\d .-]{7,}\d|\S+@\S+)/gi;
 ML.clean = (s, n = 120) => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g, ' ').replace(LINK, '•••').replace(BAD, m => '*'.repeat(m.length)).trim().slice(0, n);
+ML.seul = !window.claude?.use; /* jeu ouvert hors de Claude : pas de serveur partagé */
 const num = (v, a, b, d = 0) => Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d;
 const N = ML.net = {
   room: null, db: null, id: null, salon: null, players: {}, guilds: {}, ready: false, canWrite: false, lastSent: 0, cloud: 'local',
